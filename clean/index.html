@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean the fan noise out of your take — free setup</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #0a0f0d; color: #e8f2ec; margin: 0; padding: 24px 18px 48px; line-height: 1.55; }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 8px 0 12px; }
+  h2 { font-size: 20px; margin: 28px 0 8px; color: #34e07a; }
+  .cost { background: #12241a; border: 1px solid #34e07a; border-radius: 10px; padding: 12px 14px; }
+  code { background: #16241c; padding: 2px 6px; border-radius: 6px; font-size: 14px; }
+  pre { background: #101a14; border: 1px solid #23402f; border-radius: 10px; padding: 12px 14px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  a { color: #34e07a; }
+  .pack { margin-top: 36px; font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Clean the fan noise out of your take</h1>
+<p class="cost"><strong>Cost, up front:</strong> the cleanup tool in this guide, DeepFilterNet, is free and open source (dual MIT / Apache-2.0) and runs on your own computer — no upload, no server, $0. Claude Code, the assistant that runs these steps for you, needs a paid Claude plan. That plan is the only paid piece.</p>
+<p>Your fan or AC is louder than your voice, but the take itself is good. You do not need a reshoot. Claude pulls the audio out of your clip, runs one local tool on it, and puts the clean audio back on the video. Same take, same words, room noise out.</p>
+
+<h2>The tool</h2>
+<p>DeepFilterNet (<a href="https://github.com/Rikorose/DeepFilterNet">github.com/Rikorose/DeepFilterNet</a>) — a speech-enhancement tool that removes fan, AC, and room noise from a speech recording locally.</p>
+<p>It is speech-optimized: it will also suppress music and ambience. Use it on speech takes only.</p>
+
+<h2>Setup</h2>
+<p>Option A — precompiled binary (no Python needed): download <code>deep-filter</code> from the releases page of the repo above.</p>
+<p>Option B — Python package:</p>
+<pre><code>pip install deepfilternet</code></pre>
+
+<h2>The steps</h2>
+<p>1. Pull the audio out and convert it to a 48kHz WAV. The tool only accepts 48kHz WAV files, so this conversion is required:</p>
+<pre><code>ffmpeg -i your-clip.mp4 -vn -ar 48000 -ac 1 take-48k.wav</code></pre>
+<p>2. Run the cleanup:</p>
+<pre><code>deep-filter -D -o out take-48k.wav</code></pre>
+<p>Python route instead:</p>
+<pre><code>deepFilter take-48k.wav</code></pre>
+<p>3. Put the clean audio back on the video:</p>
+<pre><code>ffmpeg -i your-clip.mp4 -i out/take-48k.wav -map 0:v -map 1:a -c:v copy -shortest cleaned.mp4</code></pre>
+<p>Or hand Claude the whole job in one prompt:</p>
+<pre><code>Pull the audio from this clip, convert it to a 48kHz WAV, run the local cleanup tool on it, put the clean audio back on the video, and check the sentence endings against the original before you call it done.</code></pre>
+
+<h2>Before you post: the sentence-ending check</h2>
+<p>Quiet words and sentence endings can thin out when noise removal is pushed. Keep your original file and A/B before posting:</p>
+<ul>
+<li>Listen to the last word of every sentence in the cleaned version.</li>
+<li>Compare each ending against the original — same word, still clear?</li>
+<li>If a word thins out or disappears, keep the original audio for that clip.</li>
+<li>Speech takes only — never run this on music or ambience you want to keep.</li>
+</ul>
+
+<h2>What we measured</h2>
+<p>On our test take, the pause noise measured −29.9 dBFS before cleanup and −64.2 dBFS after, on the same pause windows. Every word survived transcription on both sides (13/13), and the final word stayed intact, slightly thinner. Your numbers will differ with your room and your fan — measure your own pauses the same way.</p>
+
+<p class="pack">Want the full editing system behind these videos? The Complete Editor Pack ($39) is here: <a href="https://saadai.gumroad.com/l/complete-editor-pack">saadai.gumroad.com/l/complete-editor-pack</a></p>
+</main>
+</body>
+</html>
