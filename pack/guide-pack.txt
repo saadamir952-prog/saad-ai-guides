@@ -20,4 +20,4 @@ Rough cuts break the flow. Ask for transitions that land in the pauses between p
 ## Put it together
 Run the five edits in order: captions, dead air, push-ins, sounds, smooth cuts. Same clip, same words — five edits later it holds attention.
 
-Want all five done for you in one pass? The Complete Editor Pack does exactly this: https://saadai.gumroad.com/l/complete-editor-pack
+Want all five done for you in one pass? The Complete Editor Pack does exactly this: https://milescutler.gumroad.com/l/complete-editor-pack
