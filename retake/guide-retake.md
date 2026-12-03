@@ -94,7 +94,7 @@ No other tool. No editing app. The filming rule does the work before the edit st
 - **Check the export before you post.** Watch the finished take once, end to end. If a cut lands mid-word, tell Claude which sentence and it re-cuts.
 - **The numbers above are from one take on our machine.** Your messy take will have different numbers. The shape of the result — raw take in, clean last attempt out — is the same.
 
-Want the full kit? The Complete Editor Pack ($39, one-time) adds the skill, 15 SFX, 3 workflows and updates: https://saadai.gumroad.com/l/complete-editor-pack
+Want the full kit? The Complete Editor Pack ($39, one-time) adds the skill, 15 SFX, 3 workflows and updates: https://milescutler.gumroad.com/l/complete-editor-pack
 
 ---
 
