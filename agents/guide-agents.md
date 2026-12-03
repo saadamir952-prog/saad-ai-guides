@@ -143,4 +143,4 @@ path, once — never stack two installs into the same setup.
 
 ---
 
-Want the full kit? The Complete Editor Pack ($39, one-time) adds the skill, 15 SFX, 3 workflows and updates: https://saadai.gumroad.com/l/complete-editor-pack
+Want the full kit? The Complete Editor Pack ($39, one-time) adds the skill, 15 SFX, 3 workflows and updates: https://milescutler.gumroad.com/l/complete-editor-pack
